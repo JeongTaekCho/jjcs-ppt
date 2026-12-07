@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전지적 창업시점 발표 수정본</title>
+<link rel="icon" type="image/svg+xml" href="img/mascot.svg">
 <style>
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("font/PretendardVariable.woff2") format("woff2-variations"),url("font/PretendardVariable.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2")}
 /* 뼈대: 결과보고서 템플릿(표지 → 목차 → 01 개요 → 02 팀 → 03 절차 → 04 수행 경과 → 05 달성도·확장).
@@ -498,9 +499,17 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 .tm .lb{align-self:center;font-size:13px;padding:2px 10px}
 .tm h3{font-size:24px;margin:2px 0 0}
 .tm p{font-size:14.5px;line-height:1.5;color:var(--ink-2);padding:0 14px}
-.tm.lead .tm-ph{background:linear-gradient(180deg,#FED7AA,#FDBA74)}
 .p-ph{width:200px;height:220px;border-radius:32px;background:linear-gradient(180deg,#FFF4EA,#FFE8D6);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .p-ph img{height:210px;width:auto;mix-blend-mode:multiply}
+/* 인트로 영상 */
+#video .ivid{position:absolute;left:0;right:0;bottom:0;top:calc(50% - 386px * var(--k,1));z-index:2;background:var(--forest)}
+#video .stage>.brand{display:none}
+#video .stage>.hd{top:16px}
+#video video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#introPlay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:120px;height:120px;border:0;border-radius:50%;background:#EA580C;box-shadow:0 0 0 14px rgba(234,88,12,.28);cursor:pointer;display:grid;place-items:center}
+#introPlay[hidden]{display:none}
+#introPlay svg{width:56px;height:56px;fill:#fff;margin-left:6px}
+#introPlay:hover{background:#C2410C}#introPlay:focus-visible{outline:4px solid #FFD84D;outline-offset:18px}
 </style>
 <style>
 /* 1207 추가 */
@@ -590,12 +599,15 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 </div></section>
 
 <section class="slide dark" id="video" aria-label="인트로 영상"><div class="stage" style="justify-content:center">
-<div class="hd"><span class="ch"><span class="no">00</span>인트로</span><span class="pg">04 / 28</span></div>
-<div style="height:600px;border:2px dashed #7C6A5E;border-radius:28px;display:grid;place-items:center;background:rgba(255,255,255,.04)">
-<div style="text-align:center"><h2>인트로 영상</h2></div></div>
-<aside class="note">12/6 #자유 의견: 앞부분에 영상을 먼저 넣어 이목을 모으고 앱 개발 배경(문제 상황)을 직관적으로 보여 준다. 영상 완성본을 받으면 이 자리에 넣는다. 영상이 1분을 넘으면 다음 장 설명을 줄인다.</aside>
+<div class="hd"><span class="ch"><span class="no">00</span>인트로 <span class="sub">· 계약을 앞둔 예비창업자의 이야기</span></span><span class="pg">04 / 28</span></div>
+<aside class="note">12/6 #자유 의견: 앞부분에 영상을 먼저 넣어 이목을 모으고 앱 개발 배경(문제 상황)을 직관적으로 보여 준다. 영상은 video/jjcs-intro.mp4(약 1분 17초). 가운데 재생 버튼(또는 K 키)으로 시작하고, 영상을 누르면 일시정지한다. 영상이 1분을 넘으면 다음 장 설명을 줄인다.</aside>
 <div class="brand" aria-hidden="true"><img src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
-</div></section>
+</div>
+<div class="ivid">
+<video id="introVideo" src="video/jjcs-intro.mp4#t=0.1" preload="auto" playsinline></video>
+<button type="button" id="introPlay" aria-label="인트로 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+</div>
+</section>
 
 <section class="slide" id="market" aria-label="예비창업자가 겪는 문제"><div class="stage" style="gap:20px">
 <div class="hd"><span class="ch"><span class="no">01</span>프로젝트 및 팀원 소개 <span class="sub">· 예비창업자가 겪는 문제</span></span><span class="pg">05 / 29</span></div>
@@ -1212,6 +1224,22 @@ function close(){document.body.classList.remove('toc-open');side.setAttribute('a
 btn.addEventListener('click',()=>document.body.classList.contains('toc-open')?close():open());
 bg.addEventListener('click',close);document.getElementById('toc-x').addEventListener('click',close);
 addEventListener('keydown',e=>{if(document.body.classList.contains('toc-open')){if(e.key==='Escape'){e.preventDefault();close()}else if(['ArrowRight','ArrowLeft','PageUp','PageDown',' '].includes(e.key)&&side.contains(document.activeElement)){e.stopImmediatePropagation()}}},true);
+}
+</script>
+<script>
+/* 인트로 영상: 재생 버튼·K 키로 재생, 영상 클릭으로 일시정지, 장을 벗어나면 처음으로 */
+{
+const sl=document.getElementById('video'),v=document.getElementById('introVideo'),b=document.getElementById('introPlay');
+const q=new URLSearchParams(location.search),preview=q.has('embed')||q.has('presenter');
+if(v&&b){
+ const toggle=()=>{if(preview)return;if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}else v.pause()};
+ b.addEventListener('click',()=>{b.blur();toggle()});
+ v.addEventListener('click',toggle);
+ v.addEventListener('play',()=>{b.hidden=true});
+ ['pause','ended'].forEach(e=>v.addEventListener(e,()=>{b.hidden=false}));
+ addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&!e.metaKey&&!e.ctrlKey&&sl.classList.contains('on')){e.preventDefault();toggle()}});
+ new MutationObserver(()=>{if(!sl.classList.contains('on')&&v.currentTime>0.2){v.pause();v.currentTime=0.1}}).observe(sl,{attributes:true,attributeFilter:['class']});
+}
 }
 </script>
 <script src="deck-script_1207.js"></script>
