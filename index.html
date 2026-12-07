@@ -165,6 +165,12 @@ tr.win td{background:#FFF4EA}
 .toc h3{color:var(--ink);font-size:23px}
 .toc p{font-size:16px;color:var(--ink-2)}
 .toc .tm{margin-top:auto;font:600 14px 'Pretendard Variable',sans-serif;color:var(--ink-3)}
+.tocl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.tocl li{display:grid;grid-template-columns:96px 430px 1fr;align-items:center;gap:24px;padding:22px 8px;border-bottom:1px solid #EFE3D8}
+.tocl li:first-child{border-top:1px solid #EFE3D8}
+.tocl .fig{font-size:40px;font-weight:800;color:#C2410C;line-height:1;letter-spacing:-.01em}
+.tocl h3{font-size:30px;color:var(--ink);letter-spacing:-.02em}
+.tocl p{font-size:20px;color:var(--ink-3)}
 .qr{background:#fff;border-radius:18px;padding:10px;display:inline-block;box-shadow:var(--shadow)}
 .qr img{display:block}
 .url{font:700 22px 'Pretendard Variable',sans-serif;color:var(--ink);letter-spacing:-.01em}
@@ -569,13 +575,13 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <section class="slide" id="toc" aria-label="목차"><div class="stage">
 <div class="hd"><span class="ch">목차</span><span class="pg">02 / 28</span></div>
 <h2 class="h2m">목차<img decoding="async" src="img/mascot.svg" alt=""></h2>
-<div class="toc">
-<div class="card in"><span class="fig">01</span><h3>프로젝트 및 팀원 소개</h3><p>팀원 · 인트로 영상 · 핵심 기능 · 흐름 · 구조 · 기술 · Azure</p></div>
-<div class="card in"><span class="fig">02</span><h3>팀이 일한 방식</h3><p>슬랙 공유와 데일리 스크럼, 규칙으로 남기기</p></div>
-<div class="card in"><span class="fig">03</span><h3>개발 과정</h3><p>기획 변경과 5단계 타임라인</p></div>
-<div class="card in"><span class="fig">04</span><h3>데이터 · 모델 · 시연</h3><p>어떤 데이터로 어떻게 만들었나, 페르소나로 직접 보기</p></div>
-<div class="card in"><span class="fig">05</span><h3>문제와 개선, 그리고 앞으로</h3><p>부딪힌 문제와 고친 결과, 사용자 테스트 반영, 시간이 더 있었다면</p></div>
-</div>
+<ol class="tocl">
+<li class="in"><span class="fig">01</span><h3>프로젝트 및 팀원 소개</h3><p>팀원 · 문제 · 핵심 기능 · 구조 · Azure</p></li>
+<li class="in"><span class="fig">02</span><h3>팀이 일한 방식</h3><p>규칙 · 매일 공유 · AI 회고</p></li>
+<li class="in"><span class="fig">03</span><h3>개발 과정</h3><p>기획 변경과 5단계 타임라인</p></li>
+<li class="in"><span class="fig">04</span><h3>데이터 · 모델 · 시연</h3><p>데이터 · 생존 모델 · 계약서 · AI 윤리 · 시연</p></li>
+<li class="in"><span class="fig">05</span><h3>문제와 개선, 그리고 앞으로</h3><p>개선 6가지 · 목표 대비 결과 · 다음 과제</p></li>
+</ol>
 <div class="ft"><span></span><span></span></div>
 <aside class="note">앞부분은 기능 소개(GIF), 뒷부분에 문제와 개선을 한꺼번에 모았다.</aside>
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
