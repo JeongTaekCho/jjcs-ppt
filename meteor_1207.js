@@ -16,12 +16,8 @@ const pivot=slide.querySelector('.tlx .pivot');
 const css=document.createElement('style');
 css.textContent=`
 @media screen{
-#process.mt-hold .tcard:nth-child(n+2){animation:none!important;opacity:0}
-#process.mt-hold .tlx .dots s:nth-child(n+2):after{animation:none!important;opacity:0}
 #process.mt-hold .tlx .pivot{animation:none!important;opacity:0}
 #process.mt-hold .pbox .gone-name:after,#process.mt-hold .pbox .scrap{animation:none!important}
-#process.mt-hold .tlx .axis{clip-path:inset(-20px 80% -20px 0)}
-#process .tlx .axis.mt-open{clip-path:inset(-20px -20px -20px 0);transition:clip-path 1.2s cubic-bezier(.3,.7,.2,1) .15s}
 .mt{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
 .mt-scrim{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 75% 70% at 50% 58%,rgba(58,28,14,.84),rgba(12,6,4,.96))}
 .mt-box{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1))}
@@ -208,6 +204,7 @@ function rock(n,r){return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,k=
 function poly(g,pts){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
 
 /* ───── 연출 ───── */
+const HOLD=2300;
 const T={warn:550,meteor:950,impact:2000,title:2380,exit:4100,land:4450,end:5700};
 const HIT={x:800,y:525},FROM={x:1760,y:-230};
 let played=false,run=null;
@@ -392,21 +389,17 @@ function play(){
     stop(){cancelAnimationFrame(raf);clearTimeout(this.wait);anims.forEach(a=>a.cancel());root.remove()},
     wait:0,pivotAnim:null
   };
-  /* 슬라이드가 밀려 들어온 뒤에, 글꼴이 준비되면 시작 */
+  /* 타임라인 축·점·카드 5장이 모두 뜬 뒤에(마지막 카드 1.38s + 0.6s), 글꼴이 준비되면 시작 */
   const mine=run;
   mine.wait=setTimeout(()=>{
     const font=document.fonts?document.fonts.load("900 92px 'Pretendard Variable'").catch(()=>{}):Promise.resolve();
     font.then(()=>{if(run===mine)raf=requestAnimationFrame(frame)});
-  },480);
+  },HOLD);
 }
 
-/* 숨겨 둔 카드·표시를 풀면 슬라이드 원래의 등장 애니메이션이 그대로 이어진다 */
+/* 숨겨 둔 전복의 날 표시를 풀면 취소선·폐기 도장 애니메이션이 그대로 이어진다 */
 function release(){
-  if(!slide.classList.contains('mt-hold'))return;
-  const axis=slide.querySelector('.tlx .axis');
-  axis.classList.add('mt-open');
   slide.classList.remove('mt-hold');
-  setTimeout(()=>axis.classList.remove('mt-open'),1600);
 }
 function finish(aborted){
   const r=run;if(!r)return;run=null;
