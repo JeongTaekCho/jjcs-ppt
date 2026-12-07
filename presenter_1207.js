@@ -55,6 +55,7 @@ const IDS=SLIDES.map(s=>s.id);
 const TITLES=SLIDES.map(s=>s.getAttribute('aria-label')||s.id);
 const MEMOS=SLIDES.map(s=>{const n=s.querySelector('.note');return n?n.textContent.trim():''});
 const SECS=IDS.map(id=>(SC[id]&&SC[id].sec)||30);
+const WHO=IDS.map(id=>(SC[id]&&SC[id].who)||'');
 const CUM=[0];SECS.forEach((s,i)=>CUM.push(CUM[i]+s));
 const TOTAL=CUM[N],TARGET=25*60;
 const fmt=t=>{t=Math.max(0,Math.round(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
@@ -73,7 +74,7 @@ pv.innerHTML=`
 <header class="pv-top">
  <div class="pv-timer"><b id="pvEl">00:00</b><span>/ ${fmt(TARGET)}</span></div>
  <span class="pv-pace" id="pvPace">대기</span>
- <div class="pv-pos"><b id="pvN">1</b><span style="color:#B8A89D">/ ${N}</span><span class="tt" id="pvT"></span></div>
+ <div class="pv-pos"><b id="pvN">1</b><span style="color:#B8A89D">/ ${N}</span><span class="tt" id="pvT"></span><span class="pv-who" id="pvWho"></span></div>
  <div class="pv-bud" id="pvB"></div>
  <span class="pv-link" id="pvLink">○ 청중 화면 대기</span>
  <div class="pv-btns">
@@ -108,7 +109,7 @@ const $=id=>document.getElementById(id);
 /* 인쇄용 전체 대본 */
 const pr=document.createElement('div');pr.id='pv-print';
 pr.innerHTML=`<h1>전지적 창업시점 · 발표 대본 (${N}장 · 목표 ${fmt(TOTAL)})</h1>`+
- IDS.map((id,i)=>{const s=SC[id]||{say:''};return `<div class="s"><h2>${i+1}. ${esc(TITLES[i])} <small>· ${mmss(SECS[i])} (누적 ${mmss(CUM[i+1])})</small></h2>${s.key?`<p class="k">핵심: ${esc(s.key)}</p>`:''}${s.say.split(/\n\n+/).map(p=>`<p>${rich(p)}</p>`).join('')}</div>`}).join('')+
+ IDS.map((id,i)=>{const s=SC[id]||{say:''};return `<div class="s"><h2>${i+1}. ${esc(TITLES[i])}${WHO[i]?` <span class="w">발표 · ${esc(WHO[i])}</span>`:''} <small>· ${mmss(SECS[i])} (누적 ${mmss(CUM[i+1])})</small></h2>${s.key?`<p class="k">핵심: ${esc(s.key)}</p>`:''}${s.say.split(/\n\n+/).map(p=>`<p>${rich(p)}</p>`).join('')}</div>`}).join('')+
  `<h1 style="margin-top:14px">예상 질문</h1>`+QA.map(q=>`<div class="qa"><p class="k">Q. ${esc(q.q)} <small>[${esc(q.g)}]</small></p><p>${rich(q.a)}</p>${q.know?`<p><small>알아 둘 것: ${esc(q.know)}</small></p>`:''}</div>`).join('');
 document.body.appendChild(pr);
 
@@ -124,9 +125,10 @@ function syncFrames(){post(f1.contentWindow,{type:'jump',i:cur});post(f2.content
 function renderSay(){
   const s=SC[IDS[cur]]||{say:'(대본 없음)'};
   $('pane-say').style.fontSize=font+'px';
-  $('pane-say').innerHTML=(s.key?`<div class="pv-key">핵심 · ${esc(s.key)}</div>`:'')+
+  const nx=cur<N-1?WHO[cur+1]:'';const hand=nx&&nx!==WHO[cur]?`<p class="pv-hand">다음 장은 <b>${esc(nx)}</b> 님 차례</p>`:'';
+  $('pane-say').innerHTML=(WHO[cur]?`<div class="pv-spk">발표 · ${esc(WHO[cur])}</div>`:'')+(s.key?`<div class="pv-key">핵심 · ${esc(s.key)}</div>`:'')+
    `<div class="pv-say">`+s.say.split(/\n\n+/).map(p=>{
-     const cls=/^▶/.test(p)?'act':/^⚠/.test(p)?'warn':'';return `<p class="${cls}">${rich(p)}</p>`}).join('')+`</div>`;
+     const cls=/^▶/.test(p)?'act':/^⚠/.test(p)?'warn':'';return `<p class="${cls}">${rich(p)}</p>`}).join('')+`</div>`+hand;
   $('pane-say').scrollTop=0;
   $('pane-memo').innerHTML=`<div class="pv-memo" style="font-size:${Math.max(15,font-8)}px">${esc(MEMOS[cur]||'(이 장의 메모 없음)')}</div>`;
 }
@@ -140,7 +142,7 @@ function renderQA(){
 $('pane-qa').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){qaGroup=b.dataset.g;renderQA()}});
 function renderAgenda(){
   $('pane-agenda').style.fontSize='16px';
-  $('pane-agenda').innerHTML=`<table class="pv-agenda">`+IDS.map((id,i)=>`<tr data-i="${i}" class="${i===cur?'cur':''}"><td class="n">${i+1}</td><td>${esc(TITLES[i])}</td><td class="t">${mmss(SECS[i])}</td><td class="t">${mmss(CUM[i+1])}</td></tr>`).join('')+`</table><p style="color:#B8A89D;margin-top:12px">목표 합계 ${mmss(TOTAL)} · 마지막 열은 이 장이 끝나야 하는 누적 시간. 행을 누르면 그 장으로 이동합니다.</p>`;
+  $('pane-agenda').innerHTML=`<table class="pv-agenda">`+IDS.map((id,i)=>`<tr data-i="${i}" class="${i===cur?'cur':''}"><td class="n">${i+1}</td><td>${esc(TITLES[i])}</td><td class="w">${esc(WHO[i])}</td><td class="t">${mmss(SECS[i])}</td><td class="t">${mmss(CUM[i+1])}</td></tr>`).join('')+`</table><p style="color:#B8A89D;margin-top:12px">목표 합계 ${mmss(TOTAL)} · 마지막 열은 이 장이 끝나야 하는 누적 시간. 행을 누르면 그 장으로 이동합니다.</p>`;
 }
 $('pane-agenda').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)setCur(+r.dataset.i)});
 function tab(t){
@@ -154,7 +156,7 @@ pv.querySelector('.pv-tabs').addEventListener('click',e=>{const b=e.target.close
 function setCur(i,remote){
   i=Math.max(0,Math.min(N-1,i));
   const prev=cur,changed=i!==cur;cur=i;
-  $('pvN').textContent=i+1;$('pvT').textContent=TITLES[i];
+  $('pvN').textContent=i+1;$('pvT').textContent=TITLES[i];$('pvWho').textContent=WHO[i]?'발표 · '+WHO[i]:'';
   $('pvB').innerHTML=`이 장 <b>${mmss(SECS[i])}</b> · 끝낼 시각 <b>${mmss(CUM[i+1])}</b>`;
   $('pvBar').style.width=((i+1)/N*100)+'%';
   $('pvBarT').textContent=`${i+1} / ${N}장 · 남은 ${N-i-1}장`;
