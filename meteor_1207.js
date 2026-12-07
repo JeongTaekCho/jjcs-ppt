@@ -207,7 +207,7 @@ function poly(g,pts){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.mo
 const HOLD=2300;
 const T={warn:550,meteor:950,impact:2000,title:2380,exit:4100,land:4450,end:5700};
 const HIT={x:800,y:525},FROM={x:1760,y:-230};
-let run=null;
+let run=null,visited=false;
 
 function play(){
   const root=document.createElement('div');root.className='mt';root.setAttribute('aria-hidden','true');
@@ -399,7 +399,7 @@ function play(){
 
 /* 숨겨 둔 전복의 날 표시를 풀면 취소선·폐기 도장 애니메이션이 그대로 이어진다 */
 function release(){
-  slide.classList.remove('mt-hold');
+  if(slide.classList.contains('mt-hold'))slide.classList.remove('mt-hold');
 }
 function finish(aborted){
   const r=run;if(!r)return;run=null;
@@ -414,8 +414,12 @@ function finish(aborted){
 /* 슬라이드에 들어올 때마다 재생하고, 떠나면 전복의 날 표시를 다시 숨겨 다음 재생을 준비한다 */
 function check(){
   const on=slide.classList.contains('on');
-  if(on&&!run)play();
-  else if(!on){if(run)finish(true);slide.classList.add('mt-hold')}
+  /* 이번 방문에서 이미 재생했으면 다시 틀지 않는다(머무는 동안 class 가 바뀌어도 재생은 한 번) */
+  if(on){if(!visited){visited=true;play()}return}
+  visited=false;
+  if(run)finish(true);
+  /* classList.add/remove 는 값이 같아도 변경 기록을 남겨 이 함수를 다시 부른다. 바뀔 때만 건드려야 무한 반복이 없다 */
+  if(!slide.classList.contains('mt-hold'))slide.classList.add('mt-hold');
 }
 slide.classList.add('mt-hold');
 new MutationObserver(check).observe(slide,{attributes:true,attributeFilter:['class']});
