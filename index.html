@@ -1079,7 +1079,7 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 </div>
 </div>
 <script>
-{
+(()=>{
 const SHOTS=[
  {id:'login',src:'img/login.jpg',t:'로그인',d:'구글 · 카카오로 로그인하고, 끝나면 원래 보던 화면으로 돌아옵니다.',ex:false},
  {id:'map',src:'img/map.jpg',t:'상권 지도',d:'서울 실제 매장과 개폐업을 지도에서 확인합니다. 위치 · 업종 · 반경을 골라 분석을 시작합니다.',ex:false},
@@ -1164,7 +1164,7 @@ addEventListener('keydown',e=>{
 },true);
 const q=new URLSearchParams(location.search).get('viewer');
 if(q)setTimeout(()=>open(q,null),400);
-}
+})();
 </script>
 
 <script>
@@ -1213,7 +1213,7 @@ addEventListener('hashchange',()=>{const j=slides.findIndex(x=>x.id===location.h
 }
 </script>
 <script>
-{
+(()=>{
 const D=window.__deck,side=document.getElementById('toc-side'),bg=document.getElementById('toc-bg'),list=document.getElementById('toc-list'),btn=document.getElementById('toc-btn');
 D.slides.forEach((s,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';
  b.innerHTML='<span class="tn">#'+(i+1)+'</span><span class="tt"></span>';b.querySelector('.tt').textContent=s.getAttribute('aria-label')||('슬라이드 '+(i+1));
@@ -1224,7 +1224,7 @@ function close(){document.body.classList.remove('toc-open');side.setAttribute('a
 btn.addEventListener('click',()=>document.body.classList.contains('toc-open')?close():open());
 bg.addEventListener('click',close);document.getElementById('toc-x').addEventListener('click',close);
 addEventListener('keydown',e=>{if(document.body.classList.contains('toc-open')){if(e.key==='Escape'){e.preventDefault();close()}else if(['ArrowRight','ArrowLeft','PageUp','PageDown',' '].includes(e.key)&&side.contains(document.activeElement)){e.stopImmediatePropagation()}}},true);
-}
+})();
 </script>
 <script>
 /* 인트로 영상: 재생 버튼·K 키로 재생, 영상 클릭으로 일시정지, 장을 벗어나면 처음으로 */
