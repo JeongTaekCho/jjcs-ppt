@@ -19,6 +19,8 @@ function bcast(msg){msg.jjcs=1;try{bc&&bc.postMessage(msg)}catch(e){}}
 
 /* ───── 미리보기(iframe) ───── */
 if(MODE==='embed'){
+  /* 성능: 미리보기 창은 영상을 미리 받지 않는다(첫 장면 정보만) */
+  document.querySelectorAll('video').forEach(v=>{v.preload='metadata';v.autoplay=false});
   addEventListener('message',e=>{const m=e.data;if(m&&m.jjcs&&m.type==='jump')D.jump(m.i)});
   return;
 }

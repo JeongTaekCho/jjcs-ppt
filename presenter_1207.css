@@ -2,6 +2,9 @@
 html.m-embed .ui,html.m-embed .vw,html.m-embed .note{display:none!important}
 html.m-embed,html.m-embed body{cursor:none}
 html.m-embed .deck{pointer-events:none}
+/* 성능: 발표자 화면의 미리보기는 정지 화면으로. 애니메이션을 돌리지 않는다 */
+html.m-embed *,html.m-embed *::before,html.m-embed *::after{animation:none!important;transition:none!important}
+html.m-embed .diag .nd,html.m-embed .diag .ln,html.m-embed .diag .lbl{opacity:1!important}
 
 html.m-presenter,html.m-presenter body{overflow:hidden;background:#1b1411}
 html.m-presenter #deck,html.m-presenter .ui,html.m-presenter .vw{display:none!important}
