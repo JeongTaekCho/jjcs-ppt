@@ -40,38 +40,59 @@ if(MODE==='main'){
     pres=window.open(presenterURL(),'jjcs-presenter',feat||'popup=yes,width=1500,height=900');
     return pres;
   }
-  /* 작은 안내 메시지 */
-  function toast(msg,ms){
+  /* 작은 안내 메시지. action이 있으면 버튼을 붙인다(버튼 클릭은 새 사용자 동작이라 팝업이 막히지 않는다) */
+  function toast(msg,ms,action){
     let t=document.getElementById('jjcs-toast');
     if(!t){t=document.createElement('div');t.id='jjcs-toast';document.body.appendChild(t)}
-    t.innerHTML=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||6000);
+    t.innerHTML='<span>'+msg+'</span>';
+    if(action){const b=document.createElement('button');b.type='button';b.textContent=action.label;b.addEventListener('click',()=>{t.classList.remove('on');action.run()});t.appendChild(b)}
+    t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||6000);
+  }
+  /* 화면 정보는 미리 받아 둔다. 클릭 순간에 기다리면 클릭 효력이 사라져 팝업이 막힌다 */
+  let screenInfo=null;
+  const canPlace='getScreenDetails' in window;
+  async function loadScreens(ask){
+    if(!canPlace)return null;
+    try{
+      if(!ask){const st=await navigator.permissions.query({name:'window-management'});if(st.state!=='granted')return null}
+      screenInfo=await window.getScreenDetails();
+      screenInfo.addEventListener('screenschange',()=>{});
+    }catch(e){screenInfo=null}
+    return screenInfo;
+  }
+  loadScreens(false);
+  function pickScreens(){
+    const list=screenInfo?screenInfo.screens:[];
+    if(list.length<2)return null;
+    const laptop=list.find(x=>x.isInternal)||screenInfo.currentScreen;
+    const external=list.find(x=>x!==laptop);
+    return external?{laptop,external}:null;
+  }
+  function featFor(scr){return `popup=yes,left=${scr.availLeft},top=${scr.availTop},width=${scr.availWidth},height=${scr.availHeight}`}
+  function manualHint(msg){
+    const w=openPresenter();
+    if(!w){toast(msg+' 아래 버튼으로 발표자 창을 여세요.',15000,{label:'발표자 창 열기',run:()=>openPresenter()});return}
+    toast(msg,10000);
   }
   /* 프레젠테이션 모드: 청중 화면은 확장 디스플레이 전체 화면, 발표자 화면은 노트북 화면 */
-  async function startShow(){
-    let details=null;
-    if('getScreenDetails' in window){
-      try{details=await window.getScreenDetails()}catch(e){details=null}
-    }
-    const screens=details?details.screens:[];
-    if(details&&screens.length>1){
-      const here=details.currentScreen;
-      const laptop=screens.find(s=>s.isInternal)||here;
-      const external=screens.find(s=>s!==laptop)||screens.find(s=>s!==here);
-      /* 1) 이 창(청중 화면)을 확장 디스플레이에서 전체 화면으로 */
-      try{await document.documentElement.requestFullscreen({screen:external,navigationUI:'hide'})}catch(e){}
-      /* 2) 발표자 창을 노트북 화면 크기로 열기 */
-      const feat=`popup=yes,left=${laptop.availLeft},top=${laptop.availTop},width=${laptop.availWidth},height=${laptop.availHeight}`;
-      const w=openPresenter(feat);
-      if(!w){toast('발표자 창이 팝업 차단으로 막혔어요. 주소창 오른쪽에서 <b>팝업 허용</b> 후 다시 눌러 주세요.',9000);return}
-      try{w.moveTo(laptop.availLeft,laptop.availTop);w.resizeTo(laptop.availWidth,laptop.availHeight)}catch(e){}
-      toast('프레젠테이션 시작 · 노트북의 <b>발표자 화면</b>에서 → 키로 넘기세요. 끝내려면 Esc',5000);
+  function startShow(){
+    if(!canPlace){manualHint('이 브라우저는 화면 자동 배치를 지원하지 않아요(Chrome · Edge 권장). 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.');return}
+    if(!screenInfo){
+      /* 처음 한 번: 권한만 받고 다시 누르게 한다 */
+      loadScreens(true).then(d=>{
+        if(!d){manualHint('화면 배치 권한이 없어요. 주소창 왼쪽 사이트 설정에서 <b>창 관리</b>를 허용하거나, 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.');return}
+        toast('화면 준비 완료. <b>발표 시작</b>을 한 번 더 눌러 주세요.',8000,{label:'발표 시작',run:startShow});
+      });
       return;
     }
-    /* 화면이 하나뿐이거나 브라우저가 지원하지 않을 때: 발표자 창만 열고 안내 */
-    const w=openPresenter();
-    if(!w){toast('발표자 창이 팝업 차단으로 막혔어요. 주소창 오른쪽에서 <b>팝업 허용</b> 후 다시 눌러 주세요.',9000);return}
-    toast(details?'두 번째 화면을 찾지 못했어요. 디스플레이를 <b>확장</b>으로 연결한 뒤 다시 누르거나, 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.'
-      :'이 브라우저는 화면 자동 배치를 지원하지 않아요(Chrome · Edge 권장). 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.',10000);
+    const pair=pickScreens();
+    if(!pair){manualHint('두 번째 화면을 찾지 못했어요. 디스플레이를 <b>확장</b>으로 연결했는지 확인해 주세요.');return}
+    /* 같은 순간에: 이 창은 확장 디스플레이 전체 화면, 발표자 창은 노트북 화면 */
+    document.documentElement.requestFullscreen({screen:pair.external,navigationUI:'hide'}).catch(()=>{});
+    const feat=featFor(pair.laptop);
+    const w=openPresenter(feat);
+    if(!w){toast('발표자 창이 팝업 차단으로 막혔어요.',20000,{label:'발표자 창 열기',run:()=>openPresenter(feat)});return}
+    toast('프레젠테이션 시작 · 노트북의 <b>발표자 화면</b>에서 → 키로 넘기세요. 끝내려면 Esc',5000);
   }
   const ui=document.querySelector('.ui');
   if(ui){
