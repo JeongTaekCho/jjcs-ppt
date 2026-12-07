@@ -34,19 +34,61 @@ if(MODE==='main'){
   }
   addEventListener('message',e=>{if(e.data&&e.data.jjcs&&e.source&&e.source!==window&&!pres)pres=e.source;onMsg(e.data)});
   if(bc)bc.onmessage=e=>onMsg(e.data);
-  function openPresenter(){
-    const u=new URL(location.href);u.search='?presenter=1';u.hash='';
-    if(pres&&!pres.closed){pres.focus();return}
-    pres=window.open(u.toString(),'jjcs-presenter','popup=yes,width=1500,height=900');
+  function presenterURL(){const u=new URL(location.href);u.search='?presenter=1';u.hash='';return u.toString()}
+  function openPresenter(feat){
+    if(pres&&!pres.closed){pres.focus();return pres}
+    pres=window.open(presenterURL(),'jjcs-presenter',feat||'popup=yes,width=1500,height=900');
+    return pres;
+  }
+  /* 작은 안내 메시지 */
+  function toast(msg,ms){
+    let t=document.getElementById('jjcs-toast');
+    if(!t){t=document.createElement('div');t.id='jjcs-toast';document.body.appendChild(t)}
+    t.innerHTML=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||6000);
+  }
+  /* 프레젠테이션 모드: 청중 화면은 확장 디스플레이 전체 화면, 발표자 화면은 노트북 화면 */
+  async function startShow(){
+    let details=null;
+    if('getScreenDetails' in window){
+      try{details=await window.getScreenDetails()}catch(e){details=null}
+    }
+    const screens=details?details.screens:[];
+    if(details&&screens.length>1){
+      const here=details.currentScreen;
+      const laptop=screens.find(s=>s.isInternal)||here;
+      const external=screens.find(s=>s!==laptop)||screens.find(s=>s!==here);
+      /* 1) 이 창(청중 화면)을 확장 디스플레이에서 전체 화면으로 */
+      try{await document.documentElement.requestFullscreen({screen:external,navigationUI:'hide'})}catch(e){}
+      /* 2) 발표자 창을 노트북 화면 크기로 열기 */
+      const feat=`popup=yes,left=${laptop.availLeft},top=${laptop.availTop},width=${laptop.availWidth},height=${laptop.availHeight}`;
+      const w=openPresenter(feat);
+      if(!w){toast('발표자 창이 팝업 차단으로 막혔어요. 주소창 오른쪽에서 <b>팝업 허용</b> 후 다시 눌러 주세요.',9000);return}
+      try{w.moveTo(laptop.availLeft,laptop.availTop);w.resizeTo(laptop.availWidth,laptop.availHeight)}catch(e){}
+      toast('프레젠테이션 시작 · 노트북의 <b>발표자 화면</b>에서 → 키로 넘기세요. 끝내려면 Esc',5000);
+      return;
+    }
+    /* 화면이 하나뿐이거나 브라우저가 지원하지 않을 때: 발표자 창만 열고 안내 */
+    const w=openPresenter();
+    if(!w){toast('발표자 창이 팝업 차단으로 막혔어요. 주소창 오른쪽에서 <b>팝업 허용</b> 후 다시 눌러 주세요.',9000);return}
+    toast(details?'두 번째 화면을 찾지 못했어요. 디스플레이를 <b>확장</b>으로 연결한 뒤 다시 누르거나, 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.'
+      :'이 브라우저는 화면 자동 배치를 지원하지 않아요(Chrome · Edge 권장). 이 창을 프로젝터 화면으로 옮기고 전체 화면을 눌러 주세요.',10000);
   }
   const ui=document.querySelector('.ui');
   if(ui){
+    const sb=document.createElement('button');sb.type='button';sb.id='showbtn';sb.className='show';sb.setAttribute('aria-label','프레젠테이션 모드 시작');
+    sb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>발표 시작 (F)';
+    sb.addEventListener('click',startShow);
+    ui.insertBefore(sb,ui.firstChild);
     const b=document.createElement('button');b.type='button';b.id='pvbtn';b.setAttribute('aria-label','발표자 화면 열기');
     b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>발표자 (P)';
-    b.addEventListener('click',openPresenter);
+    b.addEventListener('click',()=>openPresenter());
     ui.appendChild(b);
   }
-  addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();openPresenter()}});
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='p'||e.key==='P'){e.preventDefault();openPresenter()}
+    else if(e.key==='f'||e.key==='F'){e.preventDefault();startShow()}
+  });
   return;
 }
 
