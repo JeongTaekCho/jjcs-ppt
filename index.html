@@ -959,18 +959,8 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <div class="brand" aria-hidden="true"><img src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div></section>
 
-<section class="slide" id="api-latency" aria-label="API 응답 속도"><div class="stage" style="gap:14px">
-<div class="hd"><span class="ch"><span class="no">05</span>문제와 개선 <span class="sub">· 문제와 개선 ④ API 응답 속도</span></span><span class="pg">23 / 28</span></div>
-<h2>DB 왕복을 줄여 API 응답 시간을 최대 절반으로</h2>
-<div class="pis"><div class="p in"><span class="tag">문제</span><h3>API 응답이 1초 안팎</h3><p>서버와 DB가 <b>다른 지역</b>이라 문장마다 왕복 약 0.07초. 한 요청이 <b>여러 문장</b>을 전송</p></div><div class="f in"><span class="tag">개선</span><h3>DB 왕복 횟수 축소</h3><ul><li>로그인 확인 <b>3문장 → 1문장</b></li><li>서로 독립인 조회는 <b>동시에 실행</b></li><li>목록과 전체 개수를 <b>한 문장으로</b></li><li>큰 응답 압축 <b>244KB → 42KB</b></li></ul></div><div class="r in"><span class="tag">결과</span><h3><em>30–54%</em> 단축</h3><p>상권 요약 <b>1,024 → 483ms</b><br>주변 매장 <b>1,028 → 476ms</b></p></div></div>
-<div class="apiimg in"><img src="img/api-latency.png" alt="API별 응답 시간 처음과 최종 비교(ms, 짧을수록 좋음): 상권 요약 1024→483, 주변 매장 500m 1028→476, 행정동 범위 957→450, 데이터 상태 544→273, 진단 상세 544→338, 진단 목록 542→336, 계약 상세 617→417, 내 정보 473→332"></div>
-<div class="ft"><span>측정: 배포된 서버에 API마다 10번씩 요청한 응답 시간(ms)</span></div>
-<aside class="note">12/7 팀 의견(백엔드)으로 추가한 장: 문제 → 원인 → 해결 → 결과 순서. 원인은 앞의 Azure 장에서 본 리전 분리(서버 미국 서부 3, DB 캐나다 중부)와 이어진다. 해결 대상 API: 동시 실행 — 데이터 상태(A24) · 주변 매장 / 행정동 범위(A05) · 상권 요약(A07) · 진단 상세(A11) · 계약 상세(A16), 목록 + 개수 합치기 — 진단 목록(A10)과 A32, gzip — A05(244KB → 42KB). 그래프 수치: A07 상권 요약 1024→483(−53%), A05 주변 매장 500m 1028→476(−54%), A05 행정동 범위 957→450(−53%), A24 데이터 상태 544→273(−50%), A11 진단 상세 544→338(−38%), A10 진단 목록 542→336(−38%), A16 계약 상세 617→417(−32%), A28 내 정보 473→332(−30%). 리전을 옮기는 근본 해결은 구독 정책 때문에 하지 못했다.</aside>
-<div class="brand" aria-hidden="true"><img src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
-</div></section>
-
 <section class="slide" id="ci" aria-label="CI 개선"><div class="stage" style="gap:18px">
-<div class="hd"><span class="ch"><span class="no">05</span>문제와 개선 <span class="sub">· 문제와 개선 ⑤ 배포(CI) 시간</span></span><span class="pg">24 / 28</span></div>
+<div class="hd"><span class="ch"><span class="no">05</span>문제와 개선 <span class="sub">· 문제와 개선 ④ 배포(CI) 시간</span></span><span class="pg">24 / 28</span></div>
 <h2>배포 시간 6분 27초에서 4분 26초로</h2>
 <div class="pis"><div class="p in"><span class="tag">문제</span><h3>배포 6분 27초 소요</h3><p>매번 돌리던 <b>DB 정리(약 58초)</b>가 가장 큰 비중</p></div><div class="f in"><span class="tag">개선</span><h3>바뀐 게 없으면 건너뛰기</h3><ul><li>DB 구조 변경이 없을 때만 <b>DB 정리 생략</b></li><li>의심스러우면 건너뛰지 않고 실행</li></ul></div><div class="r in"><span class="tag">결과</span><h3><em>−31%</em></h3><p>6분 27초 → <b>4분 26초</b><br>DB 정리 단계 58초 → <b>2초</b></p></div></div>
 <div class="row" style="gap:22px;align-items:stretch">
@@ -982,6 +972,16 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 </div>
 <div class="ft"><span>배포 기록(GitHub Actions) 비교 · 전 8회 평균 · 후 1회 · 표본이 적어 계속 관찰</span></div>
 <aside class="note">출처: Notion "개선한 사항"(SCRUM-354 PR #290, SCRUM-357 PR #296). 전: backend 266초 + frontend 120.5초 = 약 387초. 후(실행 1회): backend 180초 + frontend 86초 = 266초. 이번 변경만의 효과는 마이그레이션 단계 약 56초이고, frontend 34초 감소는 캐시 효과와 실행마다의 흔들림이 섞여 있어 이번 변경 효과로 말하지 않는다. 빌드 캐시만으로는 387→401초로 줄지 않았다는 점도 그대로 말한다(교훈: 병목은 측정해서 찾는다). 마이그레이션이 포함된 머지에서 실제 실행되는 경로는 아직 운영 로그로 확인하지 못했다. 머지를 연달아 하면 배포가 줄을 서서 더 길게 느껴진다.</aside>
+<div class="brand" aria-hidden="true"><img src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
+</div></section>
+
+<section class="slide" id="api-latency" aria-label="API 응답 속도"><div class="stage" style="gap:14px">
+<div class="hd"><span class="ch"><span class="no">05</span>문제와 개선 <span class="sub">· 문제와 개선 ⑤ API 응답 속도</span></span><span class="pg">23 / 28</span></div>
+<h2>DB 왕복을 줄여 API 응답 시간을 최대 절반으로</h2>
+<div class="pis"><div class="p in"><span class="tag">문제</span><h3>API 응답이 1초 안팎</h3><p>서버와 DB가 <b>다른 지역</b>이라 문장마다 왕복 약 0.07초. 한 요청이 <b>여러 문장</b>을 전송</p></div><div class="f in"><span class="tag">개선</span><h3>DB 왕복 횟수 축소</h3><ul><li>로그인 확인 <b>3문장 → 1문장</b></li><li>서로 독립인 조회는 <b>동시에 실행</b></li><li>목록과 전체 개수를 <b>한 문장으로</b></li><li>큰 응답 압축 <b>244KB → 42KB</b></li></ul></div><div class="r in"><span class="tag">결과</span><h3><em>30–54%</em> 단축</h3><p>상권 요약 <b>1,024 → 483ms</b><br>주변 매장 <b>1,028 → 476ms</b></p></div></div>
+<div class="apiimg in"><img src="img/api-latency.png" alt="API별 응답 시간 처음과 최종 비교(ms, 짧을수록 좋음): 상권 요약 1024→483, 주변 매장 500m 1028→476, 행정동 범위 957→450, 데이터 상태 544→273, 진단 상세 544→338, 진단 목록 542→336, 계약 상세 617→417, 내 정보 473→332"></div>
+<div class="ft"><span>측정: 배포된 서버에 API마다 10번씩 요청한 응답 시간(ms)</span></div>
+<aside class="note">12/7 팀 의견(백엔드)으로 추가한 장: 문제 → 원인 → 해결 → 결과 순서. 원인은 앞의 Azure 장에서 본 리전 분리(서버 미국 서부 3, DB 캐나다 중부)와 이어진다. 해결 대상 API: 동시 실행 — 데이터 상태(A24) · 주변 매장 / 행정동 범위(A05) · 상권 요약(A07) · 진단 상세(A11) · 계약 상세(A16), 목록 + 개수 합치기 — 진단 목록(A10)과 A32, gzip — A05(244KB → 42KB). 그래프 수치: A07 상권 요약 1024→483(−53%), A05 주변 매장 500m 1028→476(−54%), A05 행정동 범위 957→450(−53%), A24 데이터 상태 544→273(−50%), A11 진단 상세 544→338(−38%), A10 진단 목록 542→336(−38%), A16 계약 상세 617→417(−32%), A28 내 정보 473→332(−30%). 리전을 옮기는 근본 해결은 구독 정책 때문에 하지 못했다.</aside>
 <div class="brand" aria-hidden="true"><img src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div></section>
 
