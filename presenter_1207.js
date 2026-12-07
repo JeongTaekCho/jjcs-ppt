@@ -1,4 +1,4 @@
-/* 청중 화면(index_1207.html) ↔ 발표자 화면(index_1207.html?presenter=1) 동기화.
+/* 청중 화면(index.html) ↔ 발표자 화면(index.html?presenter=1) 동기화.
    창 사이 메시지는 window.postMessage(열어 준 창 ↔ 연 창)와 BroadcastChannel 둘 다 쓴다. */
 (function(){
 'use strict';

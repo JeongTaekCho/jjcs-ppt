@@ -1,7 +1,7 @@
 /* 14페이지(#process) "전복의 날" 메테오 연출.
    슬라이드에 처음 들어올 때 한 번만 재생한다(새로고침하면 다시 한 번).
    발표자 화면·미리보기 iframe·인쇄·모션 줄이기 환경에서는 원래 화면 그대로 보인다.
-   끄려면 index_1207.html 의 <script src="meteor_1207.js"> 한 줄을 지우면 된다. */
+   끄려면 index.html 의 <script src="meteor_1207.js"> 한 줄을 지우면 된다. */
 (function(){
 'use strict';
 const Q=new URLSearchParams(location.search);
