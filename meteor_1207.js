@@ -1,5 +1,5 @@
 /* 14페이지(#process) "전복의 날" 메테오 연출.
-   슬라이드에 처음 들어올 때 한 번만 재생한다(새로고침하면 다시 한 번).
+   슬라이드에 들어올 때마다 재생한다.
    발표자 화면·미리보기 iframe·인쇄·모션 줄이기 환경에서는 원래 화면 그대로 보인다.
    끄려면 index.html 의 <script src="meteor_1207.js"> 한 줄을 지우면 된다. */
 (function(){
@@ -207,7 +207,7 @@ function poly(g,pts){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.mo
 const HOLD=2300;
 const T={warn:550,meteor:950,impact:2000,title:2380,exit:4100,land:4450,end:5700};
 const HIT={x:800,y:525},FROM={x:1760,y:-230};
-let played=false,run=null;
+let run=null;
 
 function play(){
   const root=document.createElement('div');root.className='mt';root.setAttribute('aria-hidden','true');
@@ -411,10 +411,11 @@ function finish(aborted){
   if(p){const keep=pivot.animate([{opacity:1},{opacity:1}],{duration:600});keep.onfinish=()=>keep.cancel()}
 }
 
+/* 슬라이드에 들어올 때마다 재생하고, 떠나면 전복의 날 표시를 다시 숨겨 다음 재생을 준비한다 */
 function check(){
   const on=slide.classList.contains('on');
-  if(on&&!played){played=true;play()}
-  else if(!on&&run)finish(true);
+  if(on&&!run)play();
+  else if(!on){if(run)finish(true);slide.classList.add('mt-hold')}
 }
 slide.classList.add('mt-hold');
 new MutationObserver(check).observe(slide,{attributes:true,attributeFilter:['class']});
