@@ -43,13 +43,13 @@ window.DECK_SCRIPT = {
 
 여기에 상권 지도와 창업 체크리스트까지, 기능은 네 가지입니다. 그럼 이걸 실제로 어떤 순서로 쓰시는지, 병훈 님이 이어서 보여 드리겠습니다!`},
 
-"userflow":{who:"조정택",sec:20,key:"",say:
+"userflow":{who:"문병훈",sec:20,key:"",say:
 ``},
 
-"arch":{who:"조정택",sec:40,key:"",say:
+"arch":{who:"문병훈",sec:40,key:"",say:
 ``},
 
-"stack":{who:"조정택",sec:15,key:"",say:
+"stack":{who:"문병훈",sec:15,key:"",say:
 ``},
 
 "azure":{who:"조정택",sec:35,key:"리소스 20여 개를 13일 동안 3만 5천 원으로 운영했다. 비싼 상시 AI 서버는 일부러 만들지 않았다.",say:
