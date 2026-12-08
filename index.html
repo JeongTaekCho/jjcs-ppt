@@ -34,6 +34,13 @@ body{font:20px/1.6 'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',s
 .demo8 .phone.xs{width:160px;border-radius:26px}.demo8 .cap{font-size:17px}
 /* 소개 장: 핵심 기능 4개 */
 .feat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.feat4i{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.feat4i .card{position:relative;gap:0;padding:28px 28px 30px;border-top:5px solid #EA580C}
+.feat4i .ic{width:60px;height:60px;border-radius:16px;background:#FFF1E6;display:grid;place-items:center;margin-bottom:18px}
+.feat4i .ic svg{width:34px;height:34px;fill:none;stroke:#C2410C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat4i .n{position:absolute;top:26px;right:28px;font-size:30px;font-weight:800;color:#F4C9A8;line-height:1}
+.feat4i h3{font-size:30px;color:var(--ink);letter-spacing:-.02em;margin:0 0 8px}
+.feat4i p{font-size:21px;font-weight:600;line-height:1.45;color:var(--ink-2)}
 .feat4 .card{flex-direction:row;align-items:center;gap:16px;padding:18px}
 .feat4 .card h3{font-size:19px;margin:8px 0 4px}.feat4 .card p{font-size:15px;line-height:1.5}
 .phone.mini{width:112px;border-radius:20px;padding:5px}.phone.mini img{border-radius:16px}
@@ -655,20 +662,20 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <section class="slide" id="intro" aria-label="배경과 핵심 기능"><div class="stage" style="gap:22px">
 <div class="hd"><span class="ch"><span class="no">01</span>프로젝트 및 팀원 소개 <span class="sub">· 배경 · 차별점 · 핵심 기능</span></span><span class="pg">06 / 28</span></div>
 <h2>계약 전에 확인할 세 가지와 네 가지 기능</h2>
-<div class="tbl qcol in"><table style="font-size:18px">
+<div class="tbl qcol in"><table style="font-size:21px">
 <thead><tr><th class="q" style="width:20%">질문</th><th style="width:30%">지금 예비창업자가 보는 정보</th><th class="win">전지적 창업 시점에서 볼 수 있는 정보</th></tr></thead>
 <tbody>
 <tr><td class="q"><b>지속 가능한 영업일까</b></td><td>지역 평균 유동인구 · 매출 · 개폐업 통계</td><td class="win"><b>고른 자리 · 업종 · 면적</b>에 맞춘 1 · 2 · 3년 생존확률과 서울 같은 업종 평균을 나란히</td></tr>
 <tr><td class="q"><b>월세 감당될까</b></td><td>직접 계산하거나 감으로 판단</td><td class="win">손익분기 매출 · 월 손익을 즉시 계산, 월세를 움직이면 바로 다시 계산</td></tr>
 <tr><td class="q"><b>계약서 괜찮을까</b></td><td>중개사 설명</td><td class="win">계약서 사진을 올리면 조건을 읽고 위험 특약을 근거 조문과 함께 표시. <b>계약서의 실제 조건으로 손익을 다시 계산</b></td></tr>
 </tbody></table></div>
-<div class="feat4">
-<div class="card in"><div class="phone mini"><img decoding="async" src="img/map.jpg" alt="상권 지도 화면"></div><div><span class="lb">① 상권 지도</span><h3>고른 자리의 주변 상권 확인</h3><p>위치 · 업종 · 반경을 고르면 주변 영업 · 폐업 매장과 지하철역까지</p></div></div>
-<div class="card in"><div class="phone mini"><img decoding="async" src="img/report1.jpg" alt="진단 결과 화면(예시 데이터)"></div><div><span class="lb">② 생존 진단 · 손익</span><h3>1 · 2 · 3년 생존확률</h3><p>업종 평균과 비교, 월세를 움직이면 손익분기 매출이 바로 다시 계산</p></div></div>
-<div class="card in"><div class="phone mini"><img decoding="async" src="img/contract1.jpg" alt="계약서 조건 확인 화면(예시 계약서)"></div><div><span class="lb">③ 계약서 검토</span><h3>조건과 위험 특약</h3><p>개인정보를 가린 뒤 조건을 읽고, 위험 특약 8유형을 법령 근거와 함께</p></div></div>
-<div class="card in"><div class="phone mini"><img decoding="async" src="img/checklist.jpg" alt="창업 체크리스트 화면"></div><div><span class="lb">④ 창업 체크리스트</span><h3>시기별 할 일</h3><p>계약 전 · 계약 · 개업 준비 순서로, 공식 안내 원문과 연결</p></div></div>
+<div class="feat4i">
+<div class="card in"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><span class="n">01</span><h3>상권 지도</h3><p>고른 자리의 주변 상권</p></div>
+<div class="card in"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg></span><span class="n">02</span><h3>생존 진단 · 손익</h3><p>1 · 2 · 3년 생존확률과 월 손익</p></div>
+<div class="card in"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="n">03</span><h3>계약서 검토</h3><p>위험 특약과 근거 조문</p></div>
+<div class="card in"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><span class="n">04</span><h3>창업 체크리스트</h3><p>계약 전후 시기별 할 일</p></div>
 </div>
-<aside class="note">앞 장 임 사장님의 세 가지 고민에 대한 답이다. 12/6 #자유 의견에 따라 기존 3~8번(배경, 차별점, 핵심 기능 4장)을 한 장으로 압축했다. 짧게 설명하고 다음 장(사용자 흐름)으로 요약한 뒤, 자세한 화면은 시연으로 대신한다. 대상 사용자: 서울에서 외식업 가게 계약을 앞둔 예비창업자, 외식업 9종(한식 · 중식 · 일식 · 양식 · 제과점 · 패스트푸드 · 분식 · 호프·치킨 · 카페). 화면 속 숫자(78.0%, 1,003만 원 등)는 로그인 전 미리보기용 예시 값이고 계약서는 예시 계약서, 체크리스트는 로그인 후 화면이다.</aside>
+<aside class="note">앞 장 임 사장님의 세 가지 고민에 대한 답이다. 12/6 #자유 의견에 따라 기존 3~8번(배경, 차별점, 핵심 기능 4장)을 한 장으로 압축했다. 짧게 설명하고 다음 장(사용자 흐름)으로 요약한 뒤, 자세한 화면은 시연으로 대신한다. 대상 사용자: 서울에서 외식업 가게 계약을 앞둔 예비창업자, 외식업 9종(한식 · 중식 · 일식 · 양식 · 제과점 · 패스트푸드 · 분식 · 호프·치킨 · 카페). 12/8 가독성 의견으로 아래 네 칸의 앱 화면 캡처와 설명 문장을 빼고 아이콘 · 기능 이름 · 한 줄 요약만 남겼다. 실제 화면은 시연에서 보여 준다.</aside>
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div></section>
 
