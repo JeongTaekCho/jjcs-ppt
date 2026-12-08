@@ -34,6 +34,15 @@ body{font:20px/1.6 'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',s
 .demo8 .phone.xs{width:160px;border-radius:26px}.demo8 .cap{font-size:17px}
 /* 소개 장: 핵심 기능 4개 */
 .feat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hw3 .card{gap:12px;padding:26px 30px 28px}
+.hw3 h3{font-size:30px;color:var(--ink);letter-spacing:-.02em;margin:2px 0 2px}
+.hw3 p{font-size:21px;font-weight:500;line-height:1.5;color:var(--ink-2)}
+.hw3 p b{color:var(--ink)}
+.hw3 .pt{margin-top:4px;padding:12px 16px;border-radius:12px;background:#FFF4EA;color:var(--ink)}
+.hw3 .cmd{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 22px;border-radius:14px;background:#291F1B}
+.hw3 .cmd code{white-space:nowrap;flex:none;font:700 32px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#FFB27A;letter-spacing:-.01em}
+.hw3 .cmd .ar{color:#FFB27A}
+.hw3 .cmd .sl{white-space:nowrap;font-size:21px;font-weight:700;color:#fff}
 .feat4i{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .feat4i .card{position:relative;gap:0;padding:28px 28px 30px;border-top:5px solid #EA580C}
 .feat4i .ic{width:60px;height:60px;border-radius:16px;background:#FFF1E6;display:grid;place-items:center;margin-bottom:18px}
@@ -793,7 +802,17 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <h2>우리 팀이 일한 방식 · 개발 워크플로우</h2>
 <div class="flow"><div class="st in"><span class="n">1 · 기획 읽기</span><p>Notion 기획 문서부터 확인</p></div><div class="st in"><span class="n">2 · 스펙 승인</span><p>무엇을 만들지 문서로 합의</p></div><div class="st in"><span class="n">3 · 일 나누기</span><p>티켓 1개 = 담당 1명 = 브랜치 1개</p></div><div class="st in"><span class="n">4 · AI와 구현</span><p>Claude Code · Codex가 같은 규칙으로</p></div></div>
 <div class="flow"><div class="st in"><span class="n">5 · 자동 검사</span><p>코드 규칙 · 테스트를 자동으로 확인</p></div><div class="st in"><span class="n">6 · 서로 확인</span><p>코드 리뷰(PR)에서 팀원 1명 승인</p></div><div class="st in"><span class="n">7 · 자동 배포</span><p>PR을 머지하면 서비스에 자동 반영</p></div><div class="st in"><span class="n">8 · 회고</span><p>매주 돌아보고 규칙을 보완</p></div></div>
-<div class="g3" style="gap:18px"><div class="card in"><span class="lb">매일 저녁 · /standup</span><h3>각자 한 일을 매일 슬랙에 공유</h3><p style="font-size:18px">그날의 AI 대화 기록 · Jira · 커밋 · PR을 모아 <b>/standup</b> 한 번으로 정리해 슬랙 #standup 채널에 공유. 별도 보고서 없이 서로 한 일을 확인</p></div><div class="card  in"><span class="lb">매일 · 데일리 스크럼</span><h3>파트별 진행상황 공유</h3><p style="font-size:18px">AI · 서버 · 화면 · 인프라 파트가 한 일과 막힌 점을 짧게 공유. <b>파트별 공유가 잘 이루어져</b> 파트가 만나는 지점의 문제도 일찍 찾아 함께 해결</p></div><div class="card  in"><span class="lb">매주 · 회고</span><h3>AI 회고</h3><p style="font-size:18px">AI가 같은 실수를 반복하면 규칙 문서에 추가. 예) 일을 ‘완료’로 처리했다가 조건이 빠진 걸 발견 → <b>완료 전에 조건과 대조</b>하는 규칙</p></div></div>
+<div class="g3 hw3" style="gap:18px">
+<div class="card in"><span class="lb">매일 저녁 · 슬랙 공유</span><h3>명령 한 줄로 오늘 한 일 공유</h3>
+<div class="cmd"><code>/standup</code><span class="sl"><span class="ar" aria-hidden="true">→</span> 슬랙 #standup 채널에 자동 게시</span></div>
+<p>AI 대화 · Jira · 커밋 · PR을 <b>알아서 모아 정리</b>. 따로 보고서를 쓰지 않는다</p></div>
+<div class="card in"><span class="lb">매일 · 데일리 스크럼</span><h3>파트별 진행상황 공유</h3>
+<p>AI · 서버 · 화면 · 인프라가 한 일과 막힌 점을 짧게 공유</p>
+<p class="pt">파트가 만나는 지점의 문제를 <b>일찍 찾아 함께 해결</b></p></div>
+<div class="card in"><span class="lb">매주 · AI 회고</span><h3>AI 실수는 규칙으로</h3>
+<p>AI가 같은 실수를 반복하면 규칙 문서에 추가</p>
+<p class="pt">예) 조건이 빠진 채 ‘완료’ → <b>완료 전에 조건과 대조</b></p></div>
+</div>
 <div class="ft"><span>11/25 이후 263건을 팀원 확인을 거쳐 반영 · Claude Code와 Codex가 같은 규칙 문서(AGENTS.md)를 읽고 작업</span></div>
 <aside class="note">우리 팀이 일한 방식. 매일 저녁 /standup 스킬로 그날의 AI 대화 기록·Jira·커밋·PR을 모아 슬랙 #standup에 공유했고, 데일리 스크럼에서 파트별(AI·서버·화면·인프라) 진행과 막힌 점을 나눠 파트 사이 공유가 잘 이루어졌다. 공덕동 좌표 문제처럼 파트가 만나는 지점의 문제를 화면·AI·서버가 함께 고친 사례가 이를 보여 준다. 263건은 GitHub에서 11/25 이후 메인 코드에 반영된 변경 수. 에피소드: 완료 처리 실수 뒤 "완료 조건 대조" 규칙 추가, "이거 사실이야?"로 근거와 추정 구분.</aside>
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
