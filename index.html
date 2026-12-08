@@ -1111,8 +1111,8 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div></section>
 
-<section class="slide" id="compare" aria-label="서울시 상권분석서비스와 비교"><div class="stage" style="gap:20px">
-<div class="hd"><span class="ch"><span class="no">+</span>부록 <span class="sub">· 서울시 상권분석서비스와 비교</span></span><span class="pg">30 / 30</span></div>
+<section class="slide" id="compare" data-appendix aria-label="부록 · 서울시 상권분석서비스와 비교"><div class="stage" style="gap:20px">
+<div class="hd"><span class="ch"><span class="no">+</span>부록 <span class="sub">· 서울시 상권분석서비스와 비교</span></span><span class="pg">부록</span></div>
 <h2>상권 전체가 아니라, <em class="cmp-em">계약할 이 한 자리</em>를 본다</h2>
 <div class="tbl cmpx in"><table>
 <thead><tr><th class="k">비교</th><th class="them">서울시 상권분석서비스</th><th class="win">전지적 창업시점</th></tr></thead>
@@ -1272,7 +1272,7 @@ const ct=document.getElementById('ct'),prog=document.getElementById('prog');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);document.documentElement.style.setProperty('--k',k)}
-function mark(i){cur=i;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true')});ct.textContent=(i+1)+' / '+slides.length;prog.style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}if(window.__onmark)window.__onmark(i)}
+function mark(i){cur=i;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true')});{const M=slides.filter(x=>!x.hasAttribute('data-appendix')).length;ct.textContent=slides[i].hasAttribute('data-appendix')?'부록':(i+1)+' / '+M}prog.style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}if(window.__onmark)window.__onmark(i)}
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});mark(i)}
 let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)mark(i)},80)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
