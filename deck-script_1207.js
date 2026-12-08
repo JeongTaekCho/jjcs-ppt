@@ -127,7 +127,7 @@ window.DECK_SCRIPT = {
 
 ▶▶ 다음 장 (17 계약서 분석)`},
 
-"contract-numbers":{who:"문병훈",sec:35,key:"",say:
+"contract-numbers":{who:"이태진",sec:35,key:"",say:
 `다음은 계약서 분석입니다. 생존확률을 진단한 뒤에는 상가 임대차계약서도 분석할 수 있습니다.
 
 Azure Document Intelligence로 계약서 글자를 읽고, Azure OpenAI의 GPT-5.4 mini가 위험 특약을 찾습니다.
@@ -140,7 +140,7 @@ Azure Document Intelligence로 계약서 글자를 읽고, Azure OpenAI의 GPT-5
 
 ▶▶ 다음 장`},
 
-"ethics":{who:"구형모",sec:50,key:"",say:
+"ethics":{who:"강상기",sec:50,key:"",say:
 ``},
 
 "demo":{who:"임연화",sec:180,key:"",say:
