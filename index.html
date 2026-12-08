@@ -1272,7 +1272,7 @@ const ct=document.getElementById('ct'),prog=document.getElementById('prog');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0;
 function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);document.documentElement.style.setProperty('--k',k)}
-function mark(i){cur=i;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true')});{const M=slides.filter(x=>!x.hasAttribute('data-appendix')).length;ct.textContent=slides[i].hasAttribute('data-appendix')?'부록':(i+1)+' / '+M}prog.style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}if(window.__onmark)window.__onmark(i)}
+function mark(i){cur=i;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true')});{const M=slides.filter(x=>!x.hasAttribute('data-appendix')).length;ct.textContent=slides[i]&&slides[i].hasAttribute('data-appendix')?'부록':(i+1)+' / '+M}prog.style.width=((i+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+slides[i].id)}catch(e){}if(window.__onmark)window.__onmark(i)}
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'start',block:'nearest'});mark(i)}
 let t;deck.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)mark(i)},80)});
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
