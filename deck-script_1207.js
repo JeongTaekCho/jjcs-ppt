@@ -31,7 +31,7 @@ window.DECK_SCRIPT = {
 
 그런데 진짜 문제는 이게 “평균“이라는 겁니다. 평균은 알려 주는데, 내가 계약하려는 바로 그 자리는 아무도 알려 주지 않습니다. 저희는 이부분에 주목했습니다.`},
 
-"persona":{who:"박준세",sec:40,key:"",say:
+"persona":{who:"임연화",sec:40,key:"",say:
 ``},
 
 "intro":{who:"박준세",sec:70,key:"",say:
