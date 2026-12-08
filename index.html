@@ -43,6 +43,22 @@ body{font:20px/1.6 'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',s
 .hw3 .cmd code{white-space:nowrap;flex:none;font:700 32px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#FFB27A;letter-spacing:-.01em}
 .hw3 .cmd .ar{color:#FFB27A}
 .hw3 .cmd .sl{white-space:nowrap;font-size:21px;font-weight:700;color:#fff}
+.cmp-em{font-style:normal;color:#C2410C}
+.tbl.cmpx table{font-size:23px}
+.tbl.cmpx th{font-size:20px;padding:18px 26px}
+.tbl.cmpx td{padding:20px 26px;vertical-align:middle;line-height:1.45}
+.tbl.cmpx th.k{width:16%;background:var(--earth)}
+.tbl.cmpx th.them{width:32%;background:#6B5A4E;color:#fff}
+.tbl.cmpx td.k{background:var(--sand);border-right:3px solid var(--green)}
+.tbl.cmpx td.k b{color:var(--sand-ink)}
+.tbl.cmpx td.them{color:var(--ink-2);background:#fff}
+.tbl.cmpx td.them.none{color:#A8978A}
+.tbl.cmpx td.win b{color:#9A3412}
+.tbl.cmpx .only{display:inline-block;margin-right:12px;padding:3px 12px;border-radius:999px;background:#EA580C;color:#fff;font-size:16px;font-weight:800;vertical-align:3px}
+.cmp-foot{display:flex;align-items:center;gap:18px;padding:18px 26px;border-radius:var(--r);background:#291F1B}
+.cmp-foot .tg{flex:none;padding:4px 14px;border-radius:999px;background:#FFB27A;color:#291F1B;font-size:17px;font-weight:800}
+.cmp-foot p{font-size:22px;font-weight:600;color:#fff}
+.cmp-foot p b{color:#FFB27A}
 .feat4i{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .feat4i .card{position:relative;gap:0;padding:28px 28px 30px;border-top:5px solid #EA580C}
 .feat4i .ic{width:60px;height:60px;border-radius:16px;background:#FFF1E6;display:grid;place-items:center;margin-bottom:18px}
@@ -1095,6 +1111,23 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div></section>
 
+<section class="slide" id="compare" aria-label="서울시 상권분석서비스와 비교"><div class="stage" style="gap:20px">
+<div class="hd"><span class="ch"><span class="no">+</span>부록 <span class="sub">· 서울시 상권분석서비스와 비교</span></span><span class="pg">30 / 30</span></div>
+<h2>상권 전체가 아니라, <em class="cmp-em">계약할 이 한 자리</em>를 본다</h2>
+<div class="tbl cmpx in"><table>
+<thead><tr><th class="k">비교</th><th class="them">서울시 상권분석서비스</th><th class="win">전지적 창업시점</th></tr></thead>
+<tbody>
+<tr><td class="k"><b>보는 단위</b></td><td class="them">상권 · 행정동 단위로 모은 통계</td><td class="win">지도에서 고른 <b>바로 그 자리 · 업종 · 면적</b></td></tr>
+<tr><td class="k"><b>생존</b></td><td class="them">선택한 지역 · 업종의 생존율</td><td class="win">내 조건에 맞춘 <b>1 · 2 · 3년 생존확률</b>을 업종 평균과 나란히</td></tr>
+<tr><td class="k"><b>돈</b></td><td class="them">카드 승인액으로 추정한 지역 · 업종 매출</td><td class="win">내 월세를 넣으면 <b>손익분기 매출 · 월 손익</b>을 바로 계산</td></tr>
+<tr><td class="k"><b>계약서</b></td><td class="them none">다루지 않음</td><td class="win"><span class="only">우리만</span>사진 한 장으로 <b>위험 특약과 근거 조문</b></td></tr>
+<tr><td class="k"><b>계약 조건 반영</b></td><td class="them none">다루지 않음</td><td class="win"><span class="only">우리만</span>계약서의 <b>실제 조건으로 손익을 다시 계산</b></td></tr>
+</tbody></table></div>
+<div class="cmp-foot in"><span class="tg">함께 쓰면 좋다</span><p>상권의 흐름(유동인구 · 매출 추이)은 서울시 서비스로, <b>계약 직전의 최종 판단</b>은 전지적 창업시점으로</p></div>
+<div class="ft"><span>서울시 상권분석서비스(golmok.seoul.go.kr) 안내 페이지 기준 · 12/08 확인</span></div>
+<aside class="note">12/8 추가한 부록 장. 질의응답에서 "서울시 상권분석서비스랑 뭐가 달라요?"가 나오면 보여 준다. 서울시 쪽은 공식 사이트 안내 문구로 확인한 것만 적었다: 점포수 · 개폐업률 · 추정매출(카드 승인액 보정) · 유동인구 · 지역의 생존율을 상권 · 행정동 단위로 제공. 서울시 서비스에 손익 계산 기능이나 임대 시세가 있는지는 확인하지 않았으므로 "없다"고 말하지 않는다. 계약서 분석은 상권 정보 서비스의 범위 밖이다. 깎아내리지 말고 "함께 쓰면 좋다"로 맺는다.</aside>
+<div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
+</div></section>
 </main>
 <nav class="ui" aria-label="슬라이드 이동">
 <button id="prev" type="button" aria-label="이전 장"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
