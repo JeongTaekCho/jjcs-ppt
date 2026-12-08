@@ -220,13 +220,13 @@ Azure Document Intelligence로 계약서 글자를 읽고, Azure OpenAI의 GPT-5
 "usertest":{who:"구형모",sec:40,key:"",say:
 ``},
 
-"goals":{who:"이태진",sec:40,key:"",say:
+"goals":{who:"구형모",sec:40,key:"",say:
 ``},
 
 "future":{who:"구형모",sec:45,key:"",say:
 ``},
 
-"closing":{who:"이태진",sec:15,key:"",say:
+"closing":{who:"구형모",sec:15,key:"",say:
 ``},
 
 "compare":{who:"이태진",sec:30,key:"",say:
