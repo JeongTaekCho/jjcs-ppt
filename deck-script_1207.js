@@ -146,7 +146,7 @@ Azure Document Intelligence로 계약서 글자를 읽고, Azure OpenAI의 GPT-5
 "demo":{who:"임연화",sec:180,key:"",say:
 ``},
 
-"surv-gongdeok":{who:"강상기",sec:45,key:"",say:
+"surv-gongdeok":{who:"이태진",sec:45,key:"",say:
 `연화님, 감사합니다. 이런 앱이 완성되기까지, 당연하게도 저희는 많은 문제에 부딪혔습니다.
 
 첫번째는 지도에서 고른 자리가 생존확률에 반영되지 않던 문제입니다. 화면이 고른 자리 대신 동네 기준점을 보내고 있었고, 카카오 좌표와 인허가 좌표도 몇 미터씩 어긋나 있었습니다.
