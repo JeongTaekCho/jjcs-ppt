@@ -517,7 +517,13 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 #introPlay svg{width:56px;height:56px;fill:#fff;margin-left:6px}
 #introPlay:hover{background:#C2410C}#introPlay:focus-visible{outline:4px solid #FFD84D;outline-offset:18px}
 #video .vbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:40px 40px 26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));opacity:0;transition:opacity .25s;pointer-events:none}
-#video .ivid.ctl .vbar,#video .vbar:focus-within{opacity:1;pointer-events:auto}
+#video .ivid.open .vbar,#video .vbar:focus-within{opacity:1;pointer-events:auto}
+#video .vbar{padding:60px 40px 84px 116px}
+#video .vtog{position:absolute;left:40px;bottom:82px;z-index:3;width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,background .2s}
+#video .ivid.ctl .vtog,#video .ivid.open .vtog,#video .vtog:focus-visible{opacity:1;pointer-events:auto}
+#video .vtog:hover{background:#EA580C}
+#video .vtog svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+#video .ivid.open .vtog svg{transform:rotate(180deg)}
 #video .vbar button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer}
 #video .vbar button:hover{background:#EA580C}
 #video .vbar svg{width:24px;height:24px;fill:#fff}
@@ -613,12 +619,13 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 
 <section class="slide dark" id="video" aria-label="인트로 영상"><div class="stage" style="justify-content:center">
 <div class="hd"><span class="ch"><span class="no">00</span>인트로 <span class="sub">· 계약을 앞둔 예비창업자의 이야기</span></span><span class="pg">04 / 28</span></div>
-<aside class="note">12/6 #자유 의견: 앞부분에 영상을 먼저 넣어 이목을 모으고 앱 개발 배경(문제 상황)을 직관적으로 보여 준다. 영상은 video/jjcs-intro.mp4(약 1분 12초). 장에 들어오면 자동 재생된다(막히면 가운데 재생 버튼 또는 K 키). 영상을 누르면 일시정지하고, 마우스를 올리면 아래에 재생 위치 막대가 나온다. 영상이 1분을 넘으면 다음 장 설명을 줄인다.</aside>
+<aside class="note">12/6 #자유 의견: 앞부분에 영상을 먼저 넣어 이목을 모으고 앱 개발 배경(문제 상황)을 직관적으로 보여 준다. 영상은 video/jjcs-intro.mp4(약 1분 12초). 장에 들어오면 자동 재생된다(막히면 가운데 재생 버튼 또는 K 키). 영상을 누르면 일시정지하고, 마우스를 올리면 오른쪽 아래에 막대 열기 버튼이 나오고, 누르면 재생 위치 막대가 열린다. 영상이 1분을 넘으면 다음 장 설명을 줄인다.</aside>
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
 </div>
 <div class="ivid">
 <video id="introVideo" src="video/jjcs-intro.mp4#t=0.1" preload="auto" playsinline></video>
 <button type="button" id="introPlay" aria-label="인트로 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<button type="button" class="vtog" aria-label="재생 위치 막대 열기" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <div class="vbar"><button type="button" class="vpp" aria-label="재생/일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="t vcur">0:00</span><input type="range" class="vseek" min="0" max="1000" value="0" step="1" aria-label="재생 위치"><span class="t vdur">0:00</span></div>
 </div>
 </section>
@@ -1268,6 +1275,10 @@ if(v&&b){
  ['timeupdate','loadedmetadata','durationchange','seeked'].forEach(e=>v.addEventListener(e,paint));
  ['play','pause','ended'].forEach(e=>v.addEventListener(e,icon));
  const show=()=>{box.classList.add('ctl');clearTimeout(idle);idle=setTimeout(()=>{if(!drag)box.classList.remove('ctl')},2200)};
+ const tog=box.querySelector('.vtog');
+ const setOpen=o=>{box.classList.toggle('open',o);tog.setAttribute('aria-expanded',o);tog.setAttribute('aria-label',o?'재생 위치 막대 닫기':'재생 위치 막대 열기')};
+ tog.addEventListener('click',()=>{tog.blur();setOpen(!box.classList.contains('open'));show()});
+ new MutationObserver(()=>{if(!sl.classList.contains('on')&&box.classList.contains('open'))setOpen(false)}).observe(sl,{attributes:true,attributeFilter:['class']});
  box.addEventListener('mousemove',show);box.addEventListener('mouseleave',()=>{if(!drag){clearTimeout(idle);box.classList.remove('ctl')}});
  pp.addEventListener('click',()=>{pp.blur();toggle()});
  seek.addEventListener('input',()=>{drag=true;const d=v.duration||0;if(d){v.currentTime=seek.value/1000*d;cur.textContent=fmt(v.currentTime)}});
