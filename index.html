@@ -507,6 +507,7 @@ body.idle{cursor:none}
 .dsteps{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ds{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center}
 .ds .dn{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:#EA580C;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.ds[data-shot]{cursor:pointer;transition:background .2s,border-color .2s}.ds[data-shot]:hover,.ds[data-shot]:focus-visible{background:rgba(234,88,12,.18);border-color:#EA580C;outline:none}
 .ds b{font-size:21px;color:var(--on-dark)}.ds p{font-size:16px;color:var(--on-dark-2);margin:0}
 .dqr{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .dqr .qr{background:#fff;padding:16px;border-radius:24px;display:inline-block}.dqr b{font-size:22px;color:var(--lime)}.dqr p{font-size:16px;color:var(--on-dark-2)}
@@ -969,10 +970,10 @@ body.toc-open .ui{opacity:1!important;pointer-events:auto!important}
 <div class="hd"><span class="ch"><span class="no">04</span>데이터 · 모델 · 시연 <span class="sub">· 시연</span></span><span class="pg">19 / 28</span></div>
 <h2 class="h2m">시연: 임 사장님의 창업 매니저<img decoding="async" src="img/mascot-happy.svg" alt=""></h2>
 <div class="row" style="gap:48px;align-items:center">
-<div class="dsteps"><div class="ds in"><span class="dn">1</span><b>로그인</b><p>카카오로 바로 시작</p></div><div class="ds in"><span class="dn">2</span><b>상권 지도</b><p>소개받은 자리 주변은?</p></div><div class="ds in"><span class="dn">3</span><b>진단 결과</b><p>공덕동 · 한식 · 40평</p></div><div class="ds in"><span class="dn">4</span><b>생존확률</b><p>몇 년 버틸까?</p></div><div class="ds in"><span class="dn">5</span><b>월세 슬라이더</b><p>얼마 팔아야 본전?</p></div><div class="ds in"><span class="dn">6</span><b>계약서 반영</b><p>특약은 괜찮을까?</p></div><div class="ds in"><span class="dn">7</span><b>체크리스트</b><p>계약 뒤 할 일</p></div></div>
+<div class="dsteps"><div class="ds in" data-shot="g-map" tabindex="0" role="button" aria-label="상권 지도 시연 화면 보기"><span class="dn">1</span><b>상권 지도</b><p>소개받은 자리 주변은?</p></div><div class="ds in" data-shot="g-diagnose" tabindex="0" role="button" aria-label="자리 진단 입력 시연 화면 보기"><span class="dn">2</span><b>자리 진단 입력</b><p>공덕동 · 한식 · 40평</p></div><div class="ds in" data-shot="g-profit" tabindex="0" role="button" aria-label="생존확률 · 손익 시연 화면 보기"><span class="dn">3</span><b>생존확률 · 손익</b><p>몇 년 버티고, 얼마 팔아야 본전?</p></div><div class="ds in" data-shot="g-contract-upload" tabindex="0" role="button" aria-label="계약서 올리기 시연 화면 보기"><span class="dn">4</span><b>계약서 올리기</b><p>사진 한 장이면 끝</p></div><div class="ds in" data-shot="g-contract-result" tabindex="0" role="button" aria-label="계약서 검토 결과 시연 화면 보기"><span class="dn">5</span><b>계약서 검토 결과</b><p>특약은 괜찮을까?</p></div><div class="ds in" data-shot="g-checklist" tabindex="0" role="button" aria-label="창업 체크리스트 시연 화면 보기"><span class="dn">6</span><b>창업 체크리스트</b><p>계약 뒤 할 일</p></div><div class="ds in" data-shot="g-mypage" tabindex="0" role="button" aria-label="마이페이지 시연 화면 보기"><span class="dn">7</span><b>마이페이지</b><p>진단 · 계약서 기록 모아 보기</p></div></div>
 <div class="dqr in"><span class="qr"><img decoding="async" src="img/qr.svg" alt="www.jeonji-official.store QR 코드" width="240" height="240"></span><b>www.jeonji-official.store</b><p>휴대폰 카메라로 비추면 바로 열립니다</p></div>
 </div>
-<button class="demo-btn" type="button" data-shot="login">화면 보기</button>
+<button class="demo-btn" type="button" data-shot="g-map">▶ 시연 화면 보기</button>
 <div class="ft"><span></span></div>
 <aside class="note">12/7 팀 의견: 시연은 페르소나(임 사장님, 개발자 조기 은퇴 후 공덕동 40평 한식당 창업 준비) 입장의 스토리로 진행한다 — 소개받은 자리 확인 → 생존확률 → 월세 → 계약서 → 중도 종료 → 체크리스트. 입력값(공덕동 · 한식 · 40평 · 월세)은 시연 전에 정해 두고 매번 같게 넣는다. 슬라이드에는 순서만 두고 캡처는 "화면 캡처로 보기" 버튼(또는 T 키)으로 연다 — 현장 연결이 안 될 때 대체용. 캡처는 로그인 전 "예시 데이터" 화면이다. 현장 시연은 로그인한 계정으로 실제 값을 넣는다. 계약서 분석은 30초 가까이 걸려 미리 분석해 둔 기록을 연다. 점포 · 매출 공공데이터가 2025년 4분기에서 멈춰 "갱신 지연" 표시가 나올 수 있다 — 데이터 제공처의 공개 주기 때문이라고 답한다.</aside>
 <div class="brand" aria-hidden="true"><img decoding="async" src="img/mascot.svg" alt=""><span>전지적 창업시점</span></div>
@@ -1173,23 +1174,34 @@ const SHOTS=[
  {id:'report4',src:'img/report4.jpg',t:'중도 종료 시 예상 손실',d:'계약 기간 도중에 닫으면 얼마를 잃는지 미리 계산합니다.',ex:true},
  {id:'checklist',src:'img/checklist.jpg',t:'창업 체크리스트',d:'시기별 할 일을 공식 원문 링크와 함께 보여 줍니다. 로그인 후 화면입니다.',ex:false}
 ];
+const DEMO=[
+ {id:'g-map',src:'img/demo/01-map.gif',ms:11900,t:'상권 지도',d:'소개받은 공덕동 자리 주변의 실제 매장과 개폐업을 지도에서 확인합니다.',ex:false},
+ {id:'g-diagnose',src:'img/demo/02-diagnose.gif',ms:27000,t:'자리 진단 입력',d:'주소 · 업종 · 면적을 넣으면 그 자리의 생존 진단을 요청합니다.',ex:false},
+ {id:'g-profit',src:'img/demo/03-profit.gif',ms:19750,t:'생존확률 · 월 손익',d:'1 · 2 · 3년 생존확률과 함께, 월세 슬라이더로 손익분기 매출과 월 손익을 바로 다시 계산합니다.',ex:false},
+ {id:'g-contract-upload',src:'img/demo/04-contract-upload.gif',ms:20400,t:'계약서 올리기',d:'계약서 사진을 올리면 글자를 읽고, 개인정보를 가린 뒤 조건과 특약을 뽑아냅니다.',ex:true,exTxt:'예시 계약서 화면입니다'},
+ {id:'g-contract-result',src:'img/demo/05-contract-result.gif',ms:24000,t:'계약서 검토 결과',d:'조건마다 원문 근거를 보여 주고, 위험 특약과 중도 종료 시 손실을 함께 확인합니다.',ex:true,exTxt:'예시 계약서 화면입니다'},
+ {id:'g-checklist',src:'img/demo/06-checklist.gif',ms:17500,t:'창업 체크리스트',d:'계약 뒤 시기별 할 일을 공식 원문 링크와 함께 보여 줍니다.',ex:false},
+ {id:'g-mypage',src:'img/demo/07-mypage.gif',ms:8000,t:'마이페이지',d:'지난 진단과 계약서 검토 기록을 한곳에서 다시 봅니다.',ex:false}
+];
+let LIST=SHOTS;
 const $=id=>document.getElementById(id);
 const vw=$('vw'),phone=$('vwphone'),img=$('vwimg'),panel=$('vwpanel');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let idx=0,playing=false,timer=null,openState=false;
 const dots=$('vwdots');
-SHOTS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.t);b.addEventListener('click',()=>show(i,i>idx?1:-1));dots.appendChild(b)});
+function buildDots(){dots.textContent='';LIST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.t);b.addEventListener('click',()=>show(i,i>idx?1:-1));dots.appendChild(b)})}
 function idBySrc(src){const f=SHOTS.find(s=>src&&src.endsWith(s.src));return f?f.id:null}
 function render(){
- const s=SHOTS[idx];
- img.src=s.src;img.alt=s.t;
- $('vws').textContent=(idx+1)+' / '+SHOTS.length;
+ const s=LIST[idx];
+ if(img.getAttribute('src')!==s.src){img.removeAttribute('src');img.src=s.src}img.alt=s.t;
+ const nx=LIST[(idx+1)%LIST.length];if(nx.ms)(new Image()).src=nx.src;
+ $('vws').textContent=(idx+1)+' / '+LIST.length;
  $('vwt').textContent=s.t;$('vwd').textContent=s.d;
  const ex=$('vwex');ex.style.display=s.ex?'':'none';ex.textContent=s.exTxt||'화면 속 숫자는 예시 데이터입니다';
  [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===idx));
 }
 function show(i,dir=1){
- i=(i+SHOTS.length)%SHOTS.length;idx=i;render();
+ i=(i+LIST.length)%LIST.length;idx=i;render();
  if(!reduce){
   phone.animate([{transform:`translateX(${dir*90}px) rotate(${dir*2}deg) scale(.94)`,opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});
   panel.animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
@@ -1198,13 +1210,15 @@ function show(i,dir=1){
  if(playing)schedule();
 }
 function schedule(){
- clearTimeout(timer);const bar=$('vwbar');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 4s linear';bar.style.width='100%';
- timer=setTimeout(()=>show(idx+1,1),4000);
+ clearTimeout(timer);const bar=$('vwbar');bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;const ms=LIST[idx].ms||4000;bar.style.transition='width '+ms+'ms linear';bar.style.width='100%';
+ timer=setTimeout(()=>show(idx+1,1),ms);
 }
 function setPlay(on){playing=on;$('vwplay').textContent=on?'❚❚ 일시정지':'▶ 자동 재생';if(on)schedule();else{clearTimeout(timer);const bar=$('vwbar');bar.style.transition='none';bar.style.width='0'}}
 function open(id,rect){
- const i=Math.max(0,SHOTS.findIndex(s=>s.id===id));idx=i;
+ LIST=String(id).startsWith('g-')?DEMO:SHOTS;buildDots();
+ const i=Math.max(0,LIST.findIndex(s=>s.id===id));idx=i;
  vw.hidden=false;vw.setAttribute('aria-hidden','false');openState=true;render();
+ if(LIST===DEMO)setPlay(true);
  if(!reduce){
   $('vwbg').animate([{opacity:0},{opacity:1}],{duration:300});
   const f=phone.getBoundingClientRect();
@@ -1216,7 +1230,7 @@ function open(id,rect){
   panel.animate([{transform:'translateX(30px)',opacity:0},{transform:'none',opacity:1}],{duration:560,delay:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
  }
 }
-function close(){setPlay(false);openState=false;vw.hidden=true;vw.setAttribute('aria-hidden','true')}
+function close(){setPlay(false);openState=false;vw.hidden=true;vw.setAttribute('aria-hidden','true');if(LIST===DEMO)img.removeAttribute('src')}
 $('vwx').addEventListener('click',close);$('vwbg').addEventListener('click',close);
 $('vwp').addEventListener('click',()=>show(idx-1,-1));$('vwn').addEventListener('click',()=>show(idx+1,1));
 $('vwplay').addEventListener('click',()=>setPlay(!playing));
@@ -1228,6 +1242,7 @@ document.addEventListener('click',e=>{
  if(im&&!im.closest('#intro')){const id=idBySrc(im.getAttribute('src'));if(id)open(id,im.getBoundingClientRect())}
 });
 function onSlideStart(){
+ if(document.querySelector('.slide.on#demo'))return 'g-map';
  const cur=document.querySelector('.slide.on .phone img');
  return cur?idBySrc(cur.getAttribute('src')):'map';
 }
